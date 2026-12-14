@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세포학 서술형 답안 찾기</title>
+<meta name="claude:search" content="세포학 기말 서술형 문항 23개를 모아 둔 복습용 검색 페이지. 문제에 나오는 단어를 일부만 입력하면 그 단어가 들어간 문항과 모범 답안이 바로 나온다. 답을 가리고 먼저 떠올려 보는 퀴즈 모드와 주제별 필터가 있다. 플래시카드, 기출 문제집, 오답 노트와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14152b);--ink:light-dark(#191a2e,#eceaf6);--deep:light-dark(#2b2d6e,#22245a);--soft:light-dark(#f3f2fa,#1d1f3d);--line:light-dark(#dcdaea,#34366a);--pink:#ec5f95;--mute:light-dark(#5d5f7a,#a9a8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+header{background:var(--deep);color:#fff;padding:28px 16px 26px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,46px)/1.05 'IBM Plex Sans KR',sans-serif;margin:0 0 8px}
+header p{margin:0 0 18px;color:#d6d4f0}
+#q{width:100%;font:500 19px/1.3 'Noto Sans KR',sans-serif;padding:16px 18px;border:0;border-radius:12px;background:#fff;color:#191a2e;outline:3px solid transparent}
+#q:focus{outline-color:var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+button{font:500 14px 'Noto Sans KR',sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #6e70b8;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.count{margin-left:auto;color:#d6d4f0;font-size:14px}
+main{padding:22px 16px 60px}
+.card{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.top{padding:16px 18px 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.top h2{font:700 18px/1.35 'IBM Plex Sans KR',sans-serif;margin:0;flex:1 1 260px}
+.who{font-size:13px;color:var(--mute)}
+.tag{font-size:13px;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.qtext,.atext{padding:6px 18px 14px;white-space:pre-line}
+.lab{display:block;font:700 13px 'Noto Sans KR',sans-serif;margin-bottom:2px;color:var(--mute)}
+.ans{background:var(--soft);border-top:1px solid var(--line)}
+.ans .lab{color:var(--pink);padding-top:12px}
+.reveal{display:none;margin:12px 18px;border-color:var(--pink);color:var(--pink);background:transparent}
+.quiz .ans .atext{display:none}.quiz .ans .reveal{display:inline-block}
+.quiz .ans.open .atext{display:block}.quiz .ans.open .reveal{display:none}
+mark{background:#ffd3e3;color:#191a2e;border-radius:3px;padding:0 1px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--pink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>세포학 서술형 답안 찾기</h1>
+<p>문제에 나온 단어를 일부만 쳐도 돼요. 띄어쓰기는 무시하고, 여러 단어는 모두 들어간 문항만 보여줘요.</p>
+<input id="q" type="search" placeholder="예: 콜레라, 카탈레이스, 택솔, M6P, 이량체" autocomplete="off" aria-label="검색어">
+<div class="bar">
+<button id="quiz" aria-pressed="false">답 가리기 (퀴즈 모드)</button>
+<span id="topics"></span>
+<span class="count" id="count"></span>
+</div>
+</div></header>
+<main><div class="wrap">
+<div id="list"></div>
+<p class="note">출처: 수업 공유 폴더의 서술형 출제 문항 23개. 그림·표가 핵심인 문항은 문제 글만 옮겼으니 원본 파일도 함께 보세요.</p>
+</div></main>
+<script>
+{
+const D=[
+{w:"이나라",t:"내막계",k:"리소좀 V-ATPase 양성자펌프 pH 자가포식 autophagy",h:"리소좀 V-type ATPase 억제",q:"리소좀 막에 존재하는 V-type ATPase의 기능을 억제하였더니 리소좀 가수분해효소의 양과 자가포식소체의 형성은 정상적으로 유지되었으나, 세포 내 손상된 소기관이 축적되었다. 이러한 결과가 나타난 원인을 설명하시오.",a:"V-type ATPase는 ATP 가수분해 에너지를 이용하여 H+를 리소좀 내부로 능동수송함으로써 리소좀의 산성 환경을 유지한다.\n리소좀 내부의 가수분해효소는 일반적으로 pH 4~5의 산성 환경에서 높은 활성을 나타낸다.\nV-type ATPase가 억제되면 리소좀 내부의 H+ 농도가 감소하고 pH가 상승하여 가수분해효소의 양이 정상이어도 효소의 실제 분해 활성이 감소한다.\n따라서 자가포식소체가 정상적으로 형성되고 리소좀과 융합하더라도 손상된 세포소기관의 최종적인 분해가 효율적으로 이루어지지 못하여 세포 내에 축적될 수 있다."},
+{w:"김소희",t:"내막계",k:"리소좀 만노스-6-인산 M6P I-cell병 폼페병 산성 글루코시다아제 상시 분비 pH",h:"리소좀 가수분해효소의 이동 (I-cell병·폼페병)",q:"(가) 리소좀 막의 H+ ATPase가 H+을 리소좀 안으로 운반한다(세포질 pH 약 7.2, 리소좀 pH 약 5.0). 리소좀 막이 일부 손상되어 ㉠ 가수분해효소가 세포질로 새어 나와도 세포질 구성 성분의 분해는 제한적으로 일어난다.\n(나) 폼페병은 산성 α-1,4-글루코시다아제(A) 결핍, I-cell병은 골지체에서 만노스-6-인산을 첨가하지 못하는 질환이다. 정상인과 환자 Ⅰ, Ⅱ의 섬유아세포에서 효소 A와 B(단백질분해효소)의 활성을 세포 안과 배양액에서 측정했다.\n정상: 세포 안 A·B 높음, 배양액 A·B 낮음 / Ⅰ: 세포 안 A 거의 없음·B 높음, 배양액 A 거의 없음·B 낮음 / Ⅱ: 세포 안 A·B 낮음, 배양액 A·B 높음\n· ㉠과 같은 현상이 나타나는 이유를 서술할 것.\n· Ⅰ과 Ⅱ 중 I-cell병 환자의 세포를 고르고, A와 B가 세포 안에서는 낮고 배양액에서는 높은 이유를 만노스-6-인산의 역할과 효소의 이동 경로와 관련지어 서술할 것.",a:"· 리소좀 가수분해효소는 산성 조건에서 높은 활성을 나타낸다. 리소좀 내부는 H+-ATPase가 H+을 운반하여 pH 약 5.0으로 유지되지만 세포질은 pH 약 7.2이다. 따라서 세포질로 새어 나온 가수분해효소의 활성이 감소하므로 세포질 구성 성분의 분해는 제한적으로 일어난다.\n· I-cell병 환자의 세포는 Ⅱ이다. Ⅰ은 A의 활성만 거의 없고 B는 정상과 유사하므로 폼페병 환자이고, Ⅱ는 A와 B 모두 세포 안에서 낮고 배양액에서 높으므로 효소 이동 경로에 이상이 있다. 만노스-6-인산은 리소좀 가수분해효소가 리소좀으로 가는 신호다. Ⅱ에서는 골지체에서 만노스-6-인산을 붙이지 못해 효소가 리소좀행 소낭에 선별되지 못하고, 신호가 필요 없는 상시 세포외배출 경로를 따라 세포 밖으로 분비된다."},
+{w:"장서현",t:"소기관",k:"퍼옥시좀 카탈레이스 과산화수소 H2O2 산화적 스트레스 ROS 간세포",h:"퍼옥시좀 카탈레이스 기능 저하",q:"간세포의 퍼옥시좀(Peroxisome)에서 카탈레이스(Catalase)의 기능이 저하되었다고 가정하자. 이때 세포 내에서 나타날 수 있는 변화를 설명하고, 퍼옥시좀이 세포를 보호하는 역할을 과산화수소(H₂O₂)와 산화적 스트레스(Oxidative stress)를 포함하여 서술하시오.",a:"퍼옥시좀은 카탈레이스를 이용하여 과산화수소를 분해하고 유해 물질을 해독하는 역할을 한다. 카탈레이스의 기능이 저하되면 과산화수소가 축적되어 산화적 스트레스가 증가하고, 세포 구성 성분이 손상될 수 있다."},
+{w:"윤주혜",t:"내막계",k:"샤페론 잘못 접힌 단백질 유비퀴틴 프로테아좀 ATP 분해 표지 UPR",h:"잘못 접힌 단백질 Y의 처리 (샤페론·유비퀴틴·프로테아좀)",q:"포유동물 세포에서 잘못 접힌 단백질 Y가 처리되는 과정이다. (가) 재접힘 시도, Y가 올바른 구조를 회복하지 못하면 (나) 과정을 거쳐 분해 표지가 형성되고, (다) 과정을 통해 작은 펩타이드로 분해된다. [4점]\n· (가)~(다)가 일어나는 원리를 관여하는 물질 이름을 포함하여 설명할 것.\n· (다) 과정은 ATP 사용과 관련지어 설명할 것.",a:"(가) 샤페론이 잘못 접힌 단백질 Y에 결합하여 비특이적 응집을 막고 재접힘을 유도함으로써 자연 3차 구조를 회복시킨다.\n(나) 유비퀴틴이 Y에 여러 개 연결되어 폴리유비퀴틴 사슬을 형성하며, 이것이 분해 표지로 작용한다.\n(다) 프로테아좀이 이 표지를 인식한 뒤, ATP를 사용하여 Y를 풀어 프로테아좀 내부로 이동시키고 작은 펩타이드로 분해한다."},
+{w:"유아현",t:"세포막",k:"막 유동성 불포화 지방산 길이 콜레스테롤 인지질 반데르발스",h:"세포막 유동성에 영향을 주는 요인",q:"세포막의 유동성은 인지질의 움직임과 막단백질의 기능에 영향을 미친다. 온도는 일정하다고 가정할 때 동물 세포막의 유동성에 영향을 미치는 주요 요인 세 가지를 제시하고 각 요인이 막 유동성에 미치는 영향을 설명하시오.",a:"① 지방산의 불포화도: 불포화 지방산 비율이 높을수록 이중결합으로 인한 꺾임이 커져 인지질 밀도가 감소하고 막 유동성이 증가한다.\n② 지방산의 길이: 길이가 짧을수록 인지질 사이의 반데르발스 상호작용이 약해져 막 유동성이 증가한다.\n③ 콜레스테롤: 온도가 높을 때는 막 유동성을 감소시키고, 온도가 낮을 때는 인지질의 밀집을 방해하여 상전이를 막고 유동성을 유지하는 완충 작용을 한다."},
+{w:"김용희",t:"세포막",k:"단순확산 촉진확산 능동수송 포화 ATP 전기화학적 구배 Na+/K+ 펌프 포도당 수송체",h:"단순확산·촉진확산·능동수송 비교",q:"세포막을 통한 물질 수송 방식인 단순확산, 촉진확산(수동수송), 능동수송의 핵심적인 차이를 용질의 이동 방향(전기화학적 구배), 막단백질의 관여 및 포화 현상 여부, 대사 에너지(ATP) 소모 여부를 기준으로 비교하여 서술하고, 각 수송 방식의 대표적인 예를 한 가지씩 제시하시오.",a:"수동수송은 대사 에너지 없이 용질이 전기화학적 구배를 따라 고농도에서 저농도로 이동한다.\n· 단순확산: O₂, CO₂ 같은 작고 비극성인 분자가 막단백질 없이 인지질 이중층을 직접 통과하며 포화 현상이 없다.\n· 촉진확산: 포도당처럼 극성 분자나 이온이 막단백질의 도움을 받아 이동하며, 운반체 수의 한계로 포화 현상을 보인다.\n· 능동수송: ATP 가수분해나 이온 구배 에너지를 써서 농도 구배를 거슬러 이동시키며, 특이적 펌프·운반체가 관여해 포화 현상이 나타난다. 예: Na⁺/K⁺-ATPase가 ATP를 직접 써서 Na⁺와 K⁺를 역수송한다."},
+{w:"신진주",t:"신호전달",k:"콜레라 독소 GPCR Gs G단백질 아데닐산 고리화효소 cAMP PKA GTP GDP",h:"콜레라 독소와 GPCR 신호전달",q:"콜레라균에 감염되면 콜레라 독소가 장 상피세포의 Gs 단백질을 변형시켜 심한 설사와 탈수가 일어난다. 그 원리를 조건에 맞게 서술하시오.\n· 리간드가 GPCR에 결합한 후 PKA가 활성화되기까지를 G 단백질, 아데닐일 사이클레이스, cAMP를 포함하여 순서대로 쓸 것.\n· 활성화된 G 단백질이 비활성화되는 과정을 GTP와 GDP를 사용하여 쓸 것.\n· 콜레라 독소가 Gs 단백질과 세포 내 cAMP 농도에 미치는 영향을 쓸 것.",a:"리간드가 GPCR에 결합하면 수용체 구조가 변하고, Gs의 α 소단위에서 GDP가 떨어지고 GTP가 결합하여 G 단백질이 활성화된다. 활성화된 G 단백질은 아데닐일 사이클레이스(AC)를 활성화하고, AC가 ATP로부터 cAMP를 합성해 cAMP 농도가 높아진다. cAMP는 PKA에 결합하여 PKA를 활성화한다.\nα 소단위가 GTP를 GDP로 가수분해하면 비활성 상태로 돌아가 신호가 끝난다.\n콜레라 독소는 Gs를 변형시켜 GTP가 GDP로 가수분해되지 못하게 하므로 Gs가 계속 활성 상태로 남는다. 그 결과 AC가 항상 활성화되어 cAMP가 과도하게 만들어지고, 심한 설사와 탈수가 일어난다."},
+{w:"김창훈",t:"신호전달",k:"콜레라 독소 Gαs cAMP PKA Cl- 채널 이온 수송 삼투 설사 탈수",h:"콜레라 독소: cAMP·이온 수송·삼투",q:"콜레라균의 독소는 소장 상피세포 G단백질(Gαs)의 GTP 가수분해를 막아 Gαs를 계속 활성화 상태로 둔다. 이 세포에서 일어나는 신호전달 변화를 설명하고, 그 결과 환자가 심한 수양성 설사와 탈수를 겪는 이유를 cAMP, 이온 수송, 삼투라는 용어를 사용해 서술하시오.",a:"Gαs가 계속 활성화되면 아데닐릴 고리화효소가 지속적으로 작동해 cAMP가 과다 생성된다. 이로 인해 PKA가 활성화되어 Cl⁻ 채널이 계속 열리면서 장 내강으로 Cl⁻(과 Na⁺)이 빠져나간다. 그 결과 형성된 이온 농도 차이로 물이 삼투에 의해 따라 이동해 수양성 설사와 탈수가 발생한다."},
+{w:"이승민",t:"신호전달",k:"PFK-2 FBPase-2 이기능성 효소 과당 2,6-이인산 F-2,6-BP 글루카곤 인슐린 PKA PP1 cAMP 해당과정",h:"글루카곤·인슐린과 PFK-2/FBPase-2",q:"간세포에서 이기능성 효소 PFK-2/FBPase-2는 물질 ㉠의 합성과 분해를 조절한다.\n(1) ㉠의 이름을 쓰시오.\n(2) 글루카곤이 간세포 수용체에 결합한 뒤 PFK-2/FBPase-2의 인산화 상태가 변하기까지의 과정을 G 단백질과 2차 전달자를 포함하여 서술하시오. 또한 글루카곤과 인슐린이 각각 PFK-2와 FBPase-2의 활성 및 ㉠의 농도에 어떤 영향을 미치는지 서술하시오.",a:"(1) ㉠ 과당-2,6-이인산(F-2,6-BP)\n(2) 글루카곤이 수용체에 결합하면 Gs가 활성화되고, 아데닐산 고리화효소가 활성화되어 cAMP가 증가한다. cAMP가 PKA를 활성화하고, PKA가 PFK-2/FBPase-2를 인산화한다. 그러면 PFK-2 활성은 감소, FBPase-2 활성은 증가하여 F-2,6-BP의 농도가 감소한다.\n인슐린은 PP1을 활성화하여 PFK-2/FBPase-2를 탈인산화한다. 그러면 PFK-2 활성은 증가, FBPase-2 활성은 감소하여 F-2,6-BP의 농도가 증가한다."},
+{w:"심규진",t:"신호전달",k:"RTK 수용체 티로신 키네이스 이량체 교차 인산화 자가인산화 SH2 Grb2 Ras MAPK 우성 음성 dominant negative",h:"키네이스 도메인 결실 RTK (우성 음성)",q:"세포질의 키네이스 도메인이 결실된 변이 수용체 티로신 키네이스(RTK)를 정상 RTK와 함께 세포에 발현시켰다. 변이 수용체는 리간드와 정상적으로 결합했지만, 리간드를 처리해도 세포 내 신호전달이 크게 감소했다. 정상 수용체가 있는데도 이러한 결과가 나타난 원인을 설명하시오.",a:"RTK는 리간드가 결합하면 두 수용체가 이량체를 형성한다. 이량체 안에서는 각 수용체의 키네이스 도메인이 상대 수용체의 티로신 잔기를 인산화한다(교차 인산화).\n인산화된 티로신에 SH2 도메인을 가진 어댑터 단백질(Grb2 등)이 결합해야 Ras와 MAPK 경로로 신호가 전달된다.\n변이 수용체도 리간드와 결합하므로 정상 수용체와 이량체를 형성할 수 있다. 하지만 키네이스 도메인이 없어 상대편 정상 수용체의 티로신을 인산화하지 못한다.\n따라서 정상 수용체가 변이 수용체와 묶이면 활성화되지 못해, 정상 수용체가 있어도 신호전달이 크게 감소한다. 이러한 돌연변이를 우성 음성(dominant negative) 돌연변이라고 한다."},
+{w:"이름 없음",t:"신호전달",k:"호염기구 비만세포 IgE IL-4 FcεRI 과민반응 알레르기 교차결합 ITAM Syk 탈과립 히스타민 TH2",h:"제1형 과민반응과 호염기구 (2027 A형 12번 변형)",q:"(가) 알레르겐에 처음 노출되어 감작이 일어나는 과정, (나) 재노출 시 세포 X가 활성화되어 과민반응이 일어나는 과정. ㉠~㉢은 IgE, IL-4, FcεRI 중 하나이다. 옳은 것을 <보기>에서 고르시오.\nㄱ. 세포 X는 골수에서 성숙한 뒤 주로 말초 결합조직에 정착하여 상주하는 세포이다.\nㄴ. ㉠은 B세포의 항체 종류 변환을 유도하여 ㉡의 생성을 촉진한다.\nㄷ. 세포 X는 재노출 시 ㉠을 분비하여 TH2 분화를 양성 피드백으로 증폭시킬 수 있다.\nㄹ. 알레르겐에 의한 ㉡의 교차결합은 ㉢의 ITAM 인산화를 유도하여 탈과립을 일으킨다.",a:"정답: ㄴ, ㄷ, ㄹ  (㉠ IL-4, ㉡ IgE, ㉢ FcεRI, 세포 X 호염기구)\nㄱ. 틀림. 혈액을 순환하는 다형핵 백혈구이므로 호염기구다. 조직에 상주하는 것은 비만세포다.\nㄴ. 옳음. TH2의 IL-4가 B세포의 IgM→IgE 계열 변환을 유도한다.\nㄷ. 옳음. 호염기구는 IL-4·IL-13을 분비해 TH2 분화를 양성 피드백으로 촉진한다.\nㄹ. 옳음. IgE 교차결합 → FcεRI의 ITAM 인산화 → Syk 활성화 → IP₃·Ca²⁺ 증가 → 탈과립."},
+{w:"김태하",t:"세포사멸",k:"세포사멸 아넥신 V PI 포스파티딜세린 막 비대칭 시토크롬 c Apaf-1 caspase 9 Bcl-2 유세포분석 괴사 apoptosis",h:"아넥신 V·PI 염색과 Bcl-2",q:"물질 X를 처리한 세포를 아넥신 V와 PI로 염색해 형광을 측정했다(가로축 아넥신 V, 세로축 PI). A(58%) 둘 다 음성, B(29%) 아넥신 V만 양성, C(10%) 둘 다 양성, D(3%) PI만 양성.\n아넥신 V는 포스파티딜세린에 결합하며 막을 통과하지 못한다. PI는 막이 손상된 세포에만 들어가 DNA에 결합한다. X는 시토크롬 c를 방출시키고, 시토크롬 c는 ( ㉠ )을 활성화하여 caspase 9를 활성화한다. Bcl-2는 시토크롬 c 방출을 억제한다. [4점]\n· ㉠에 해당하는 단백질을 쓸 것.\n· 세포사멸 초기 세포가 있는 구역을 쓰고, 아넥신 V로 염색되는 이유를 포스파티딜세린의 위치 변화로 설명할 것.\n· Bcl-2 과다 발현 세포에 X를 처리하면 구역 A의 비율이 어떻게 달라지는지 쓸 것.",a:"· ㉠ Apaf-1\n· 구역 B. 세포막의 세포질 쪽(안쪽) 층에 있던 포스파티딜세린이 바깥쪽 층으로 노출되어 아넥신 V가 결합한다. 막은 아직 온전해 PI는 들어가지 못한다.\n· 구역 A의 비율이 증가한다. Bcl-2가 시토크롬 c 방출을 억제해 세포사멸이 줄어든다.\n(참고: A 살아 있는 세포, B 사멸 초기, C 사멸 후기, D 괴사)"},
+{w:"박채영",t:"세포골격",k:"미세소관 택솔 콜히친 중합 탈중합 방추사 세포분열 동적 불안정성 튜불린",h:"택솔·콜히친과 미세소관의 동적 변화",q:"분열 중인 동물세포를 A(무처리), B(약물 I), C(약물 II)로 나누어 미세소관 길이 변화와 세포분열을 관찰했다. B와 C 모두 정상적인 세포분열이 관찰되지 않았다. <보기> ㄱ. 콜히친 ㄴ. 택솔\n그림 (나)를 근거로 약물 I과 II에 해당하는 물질을 고르고, 작용기전이 다른데도 세포분열이 공통적으로 억제되는 이유를 미세소관의 동적 변화와 관련지어 서술하시오.\n· 각 약물의 기전을 중합 또는 탈중합과 관련지어 설명할 것.\n· 미세소관의 동적 변화와 방추사의 기능을 연결하여 설명할 것.",a:"약물 I은 택솔(ㄴ), 약물 II는 콜히친(ㄱ)이다. 택솔은 미세소관을 안정화하여 탈중합을 억제하고, 콜히친은 튜불린에 결합하여 미세소관의 중합을 억제한다. 정상적인 세포분열에는 중합과 탈중합을 통한 방추사의 동적인 길이 변화가 필요하다. 따라서 두 약물은 기전이 다르지만 모두 방추사의 정상 기능을 방해하여 염색체 분리와 세포분열을 억제한다."},
+{w:"최지원",t:"세포골격",k:"근수축 근소포체 칼슘 Ca2+ 트로포닌 트로포미오신 액틴 미오신 교차결합 주기 cross-bridge ATP",h:"Ca²⁺에 의한 근수축 조절과 교차결합 주기",q:"신경 자극에 의해 근소포체에서 방출된 칼슘 이온(Ca²⁺)이 골격근 수축을 유도하는 분자적 조절 메커니즘을 설명하고, ATP 결합 및 가수분해에 의해 일어나는 액틴-미오신 교차결합 주기의 4단계 과정을 서술하시오.",a:"1. 조절: 평상시 트로포미오신이 액틴의 미오신 결합 부위를 가린다. Ca²⁺이 방출되면 트로포닌 C에 결합하고, 트로포미오신 위치가 바뀌어 결합 부위가 노출된다.\n2. 교차결합 주기\n① ADP+Pi를 가진 미오신 머리가 액틴에 결합한다.\n② Pi와 ADP가 방출되며 미오신 머리가 꺾여 액틴 필라멘트를 활주시킨다(힘 생성).\n③ 새 ATP가 미오신 머리에 결합하면 미오신이 액틴에서 떨어진다.\n④ ATP가 ADP+Pi로 가수분해되며 미오신 머리가 다시 고에너지 자세로 펴진다."},
+{w:"하윤지",t:"세포 연접",k:"심근 사이원반 데스모솜 간극연접 커넥신 코넥손 기능적 합포체 부정맥",h:"심근의 데스모솜과 간극연접",q:"심근 조직의 사이원반(Intercalated disc)에 존재하는 데스모솜과 간극연접의 기능적 역할 차이를 설명하고, 간극연접 단백질인 커넥신 손상 시 심장에 미치는 결과를 서술하시오.",a:"데스모솜은 심장 박동 시 발생하는 강한 기계적 힘을 견디도록 세포 간 구조적 결합력을 제공한다. 간극연접은 커넥신으로 구성된 통로(코넥손)를 통해 이온과 전기 신호를 인접 심근세포로 신속히 전달한다. 이를 통해 심근 전체가 하나의 기능적 합포체로 동시에 수축한다. 커넥신이 손상되면 이온 전달이 차단되어 부정맥과 수축 장애가 발생한다."},
+{w:"차한솔",t:"세포 연접",k:"밀착연접 occludin claudin 장벽 Western blot SDS-PAGE SDS 변성 음전하 분자량",h:"밀착연접 단백질과 SDS-PAGE",q:"세포 A와 B 중 하나에 물질 X를 처리하고 대조군과 Western blot으로 occludin과 claudin의 양을 비교했다(시료에 SDS와 β-mercaptoethanol 처리 후 SDS-PAGE).\n· 세포 A와 B 중 X 처리로 세포 사이 물질 이동을 조절하는 장벽 기능이 저해되는 세포를 고르고 그 이유를 서술할 것.\n· SDS-PAGE를 위해 시료에 SDS를 첨가하는 이유를 서술할 것.",a:"· 세포 A. 세포 A에는 occludin과 claudin으로 이루어진 밀착연접이 있다. X 처리 후 두 단백질의 양이 감소했으므로 밀착연접 기능이 저해되어 장벽 기능이 약해진다.\n· SDS는 단백질의 입체 구조를 변성시키고 음전하를 부여한다. 이로써 고유한 전하와 구조의 영향을 줄여 단백질이 주로 분자량 차이에 따라 분리되게 한다."},
+{w:"원종휘",t:"세포 연접",k:"부착연접 E-cadherin 카드헤린 카테닌 액틴 골지체 수송 부착 강도 adherens",h:"E-cadherin 변이 세포 A~C의 부착 강도",q:"정상 세포와 변이 세포 A~C의 E-cadherin 측정값(정상=100).\nA: mRNA 25, 전체 25, 골지체 25, 세포막 25, 액틴 연결 효율 100, 부착 강도 25\nB: mRNA 100, 전체 100, 골지체 350, 세포막 25, 액틴 연결 100, 부착 25\nC: mRNA 100, 전체 100, 골지체 100, 세포막 100, 액틴 연결 25, 부착 25\n조건: 각 세포는 생성·수송·기능 중 한 단계에만 이상. 골지체에 축적된 세포는 최대 수송 능력에 도달함. 부착 강도는 카테닌을 통해 액틴과 연결된 세포막 E-cadherin 양에 비례. 기능 이상 세포의 카테닌은 모두 E-cadherin과 결합한 상태이며 교체되지 않음.\n· A, B, C의 부착 강도가 똑같이 감소했는데도 분자적 원인이 다른 이유를 제시할 것.\n· E-cadherin 합성량을 늘렸을 때 각 세포의 부착 강도가 회복될 수 있는지 근거와 함께 제시할 것.",a:"· 부착 강도는 액틴과 연결된 세포막 E-cadherin 양에 비례하며, 세 세포 모두 그 값이 25다.\nA: mRNA부터 모두 25로 감소, 액틴 연결은 정상 → 생성 단계 이상 (25×100/100=25)\nB: 전체 양은 정상인데 골지체에 쌓이고 세포막은 감소 → 골지체에서 세포막으로의 수송 단계 이상\nC: 양과 분포는 정상, 액틴 연결 효율만 감소 → 카테닌을 통한 액틴 연결(기능) 단계 이상\n· A는 회복된다: 수송과 연결이 정상이고 빈 카테닌이 있어 새 E-cadherin이 액틴과 연결된다.\nB는 회복되지 않는다: 이미 최대 수송 능력이라 세포막 양이 늘지 않는다.\nC는 회복되지 않는다: 카테닌이 모두 변이형 E-cadherin과 결합해 있고 교체되지 않아, 새 정상형이 결합할 카테닌이 없다."},
+{w:"차예지",t:"유전자 발현",k:"인핸서 enhancer 프로모터 TATA box TFIID TBP 일반 전사 인자 GTF cis trans 전사 인자 DNA 결합 도메인 활성화 도메인 reporter luciferase",h:"인핸서와 간세포 특이적 전사 (reporter 실험)",q:"간세포에서만 발현되는 유전자 X의 조절 부위로 reporter 구조체를 만들었다(간세포/근육세포 활성).\n(가) 프로모터+reporter: 1/1  (나) enhancer(상류 3 kb)+프로모터+reporter: 100/2  (다) 프로모터+reporter+enhancer(하류, 역방향): 95/2  (라) enhancer+TATA box 제거 프로모터+reporter: 0/0 [8점]\n(1) enhancer의 특징 두 가지와 (라)에서 활성이 없는 이유를 GTF의 기능과 관련지어 서술하시오.\n(2) (나)에서 간세포와 근육세포의 활성이 다른 이유를 cis 요소와 trans 인자로 서술하고, 근육세포에 간세포 특이적 전사 인자를 발현시키면 어떻게 될지 예측하시오.\n(3) 전사 인자 T의 (ㄱ) DNA 결합 도메인 결실형, (ㄴ) 활성화 도메인 결실형을 정상 T와 함께 많이 발현시키면 (나)의 활성이 각각 어떻게 변할지 서술하시오.",a:"(1) enhancer는 프로모터에서 멀리 있어도(위치 비의존적), 방향이 반대여도(방향 비의존적) 작동한다. (라)는 TATA box가 없어 TFIID(TBP)가 결합하지 못하고, 전사 개시 전 복합체가 만들어지지 않아 RNA 중합효소 II가 자리 잡지 못한다. enhancer는 기본 전사 장치를 증폭할 뿐 대신하지 못한다.\n(2) enhancer는 DNA 위의 cis 요소이고, 여기에 결합하는 간세포 특이적 전사 인자가 trans 인자다. 근육세포에는 이 인자가 없어 활성화되지 않는다. 이 인자를 발현시키면 (나)의 활성이 크게 증가한다.\n(3) (ㄱ) DNA에 결합하지 못해 정상 T와 경쟁하지 않으므로 활성이 거의 변하지 않는다. (ㄴ) DNA에는 결합하지만 mediator·GTF·염색질 변형 효소를 불러오지 못하고 정상 T의 결합을 막으므로 활성이 크게 감소한다(우성 음성). 전사 인자가 DNA 결합과 활성화라는 독립된 모듈로 이루어졌기 때문이다."},
+{w:"김보미",t:"유전자 발현",k:"RNA 중합효소 II CTD C 말단 도메인 YSPTSPS 세린 인산화 Ser2 Ser5 미디에이터 Mediator TFIIH CDK7 CDK9 P-TEFb 신장",h:"RNA 중합효소 II CTD 인산화",q:"RNA 중합효소 II의 CTD에는 YSPTSPS가 52회 반복되며, 세린(2·5·7번) 인산화가 전사 단계 전환을 조절한다.\na. 전사 개시 전 복합체에서 CTD는 비인산화 상태이며, 전사 조절 인자와 중합효소 사이 신호를 매개하는 ( ㉠ ) 등이 관여한다.\nb. TFIIH(CDK7)가 Ser5·Ser7을 인산화하면 개시에서 신장으로 전환되고, 캡 형성·스플라이싱 기구가 결합한다.\nc. 후기 신장에서는 Fcp1이 Ser5/7 인산을 제거하고 ( ㉡ )에 의해 Ser2 인산화가 증가해 3′ 말단 가공과 종결을 준비한다. [4점]\n· ㉠과 ㉡의 명칭을 쓸 것.\n· CTD의 세린이 알라닌으로 치환되면 전사 진행에 미치는 영향을 설명할 것.",a:"· ㉠ 미디에이터(Mediator), ㉡ CDK9\n· 알라닌은 -OH가 없어 인산화되지 않는다. 따라서 개시 전 복합체 조립과 최소한의 전사 개시까지는 가능하더라도 신장 단계로 전환되지 못해 정상적인 전사 신장이 진행되지 않는다."},
+{w:"이미진",t:"유전자 발현",k:"전사 종결 대장균 로 ρ 단백질 로 비의존성 헤어핀 GC 역반복 poly U",h:"대장균의 전사 종결 (ρ 의존·비의존)",q:"(가) ( ㄱ ) 단백질은 새로 합성된 RNA에 결합해 이동하다가 종결 영역에서 멈춘 RNA 중합효소에 도달하면 복합체를 해리시킨다.\n(나) ( ㄱ ) 없이, 새 RNA가 접혀 ㉠의 이차 구조를 만들고, ㉠ 바로 뒤의 서열 ㉡이 주형 DNA와 염기쌍을 이룬다.\n1. (ㄱ) 단백질의 명칭과 (나)의 종결 방식 명칭을 쓰시오.\n2. ㉠의 구조명과 RNA 서열의 특징, ㉡의 위치와 염기 조성을 서술하시오.",a:"1. (ㄱ) 로(ρ) 단백질, (나) 로(ρ) 비의존성 전사 종결\n2. ㉠ 헤어핀 구조. GC가 풍부한 역반복 서열이 분자 안에서 상보적으로 염기쌍을 이루어 줄기를 만든다.\n㉡ 헤어핀 바로 뒤 3′ 말단 쪽의 U가 연속된 서열(poly U)이다."},
+{w:"신혜지",t:"유전자 발현",k:"토포아이소머레이스 topoisomerase 초나선 양성 초나선 비틀림 DNA 복제 헬리케이스 ATP 단일 가닥 이중 가닥 절단",h:"토포아이소머레이스 I과 II",q:"DNA 복제나 전사 때 헬리케이스가 이중나선을 풀면서 복제 포크 앞에 양성 초나선이 쌓이고 비틀림 응력이 생긴다. 이를 해소하는 Topoisomerase I과 II의 작용 기전 차이와 ATP 요구성에 대해 서술하시오.",a:"Topoisomerase I은 단일 가닥만 일시적으로 절단한 뒤 반대 가닥을 회전시켜 꼬임을 풀고, ATP 없이 다시 연결한다.\nTopoisomerase II는 이중 가닥을 모두 절단한 뒤 다른 이중나선을 그 사이로 통과시켜 초꼬임을 해소하며, 이 과정에서 ATP를 가수분해해 사용한다."},
+{w:"최우진",t:"신호전달",k:"비타민 D 콜레칼시페롤 1,25-디히드록시 신장 부갑상샘 호르몬 PTH 인산 칼슘 소장 흡수 핵 수용체 스테로이드",h:"비타민 D3의 활성화",q:"비타민 D3는 피부에서 자외선에 의해 만들어지고, 간에서 1단계, ( ㄱ )에서 2단계 수산화되어 1,25-디히드록시콜레칼시페롤(활성 비타민 D)이 된다. ( ㄱ )에서의 활성화에는 PTH 자극과 혈중 인산 농도 ( ㄴ )가 조절 신호로 작용한다. [4점]\n· ㄱ과 ㄴ에 해당하는 명칭을 쓸 것.\n· 활성 비타민 D가 주로 작용하는 기관을 쓰고, 그 작용을 두 가지 이온과 연관 지어 설명할 것.",a:"ㄱ 신장, ㄴ 감소\n소장에서 칼슘과 인산의 흡수를 촉진한다."},
+{w:"이홍섭",t:"대사",k:"요소 회로 오르니틴 카바모일인산 시트룰린 아르기니노숙신산 아르기닌 푸마르산 아스파르트산 글루탐산 α-케토글루타르산 아미노전이효소 미토콘드리아 세포질 간",h:"간세포의 요소 회로",q:"요소 합성은 아미노산인 글루타민 또는 ( ㉠ )이 미토콘드리아에서 ( ㉡ )와 암모늄 이온으로 분리되고, NH₄⁺은 카바모일인산으로 전환되어 오르니틴과 결합해 ( ㉢ )이 형성되는 1단계로 시작한다. 2단계에서 아스파르트산이 들어와 아르기니노숙신산이 되고, 3단계에서 아르기닌과 푸마르산으로 분해되며, 4단계에서 오르니틴이 재생되고 요소가 생성된다.\n· ㉠, ㉡에 해당하는 명칭을 순서대로 쓸 것.\n· ㉢에 들어갈 명칭과 2단계가 일어나는 위치를 쓸 것.\n· 2단계에서 아스파르트산이 생성되는 위치와 과정을 설명할 것.",a:"㉠ 글루탐산, ㉡ α-케토글루타르산\n㉢ 시트룰린, 2단계는 간세포의 세포질에서 일어난다.\n아스파르트산은 간의 미토콘드리아에서 옥살로아세트산이 아스파르트산 아미노전이효소에 의해 글루탐산의 아미노기를 받아 만들어진다."}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+D.forEach(d=>d.n=norm([d.h,d.q,d.a,d.k,d.w,d.t].join(' ')));
+const topics=['전체',...new Set(D.map(d=>d.t))];
+let topic='전체',quiz=false;
+try{quiz=localStorage.getItem('cb-quiz')==='1'}catch(e){}
+$('#topics').innerHTML=topics.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===topic}">${esc(t)}</button>`).join(' ');
+function hi(text,terms){
+  let h=esc(text);
+  if(!terms.length)return h;
+  const pat=terms.map(t=>[...t].map(c=>esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).join('|');
+  try{return h.replace(new RegExp('('+pat+')','gi'),'<mark>$1</mark>')}catch(e){return h}
+}
+function draw(){
+  const raw=$('#q').value.trim();
+  const terms=raw.split(/\s+/).filter(Boolean).map(norm);
+  const res=D.filter(d=>(topic==='전체'||d.t===topic)&&terms.every(t=>d.n.includes(t)));
+  $('#count').textContent=`${res.length}개 문항`;
+  document.body.classList.toggle('quiz',quiz);
+  $('#quiz').setAttribute('aria-pressed',quiz);
+  $('#list').innerHTML=res.length?res.map(d=>`<article class="card">
+<div class="top"><h2>${hi(d.h,terms)}</h2><span class="tag">${esc(d.t)}</span><span class="who">${esc(d.w)}</span></div>
+<div class="qtext"><span class="lab">문제</span>${hi(d.q,terms)}</div>
+<div class="ans"><span class="lab" style="padding-left:18px">모범 답안</span><button class="reveal">답 보기</button><div class="atext">${hi(d.a,terms)}</div></div>
+</article>`).join(''):'<p class="empty">맞는 문항이 없어요. 단어를 짧게 줄이거나 다른 표현으로 쳐 보세요.</p>';
+}
+$('#q').addEventListener('input',draw);
+$('#quiz').addEventListener('click',()=>{quiz=!quiz;try{localStorage.setItem('cb-quiz',quiz?'1':'0')}catch(e){}draw()});
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;document.querySelectorAll('#topics button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.reveal');if(b)b.closest('.ans').classList.add('open')});
+draw();
+$('#q').focus();
+}
+</script>
+</body>
+</html>
