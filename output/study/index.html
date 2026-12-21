@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세포학 서술형 답안 찾기</title>
-<meta name="claude:search" content="세포학 기말 서술형 문항 23개를 모아 둔 복습용 검색 페이지. 문제에 나오는 단어를 일부만 입력하면 그 단어가 들어간 문항과 모범 답안이 바로 나온다. 답을 가리고 먼저 떠올려 보는 퀴즈 모드와 주제별 필터가 있다. 플래시카드, 기출 문제집, 오답 노트와 비슷하다.">
+<meta name="claude:search" content="세포학 기말 서술형 문항 23개를 모아 둔 복습용 검색 페이지. 문제에 나오는 단어를 일부만 또는 초성만 입력하면 그 단어가 들어간 문항과 모범 답안이 바로 나온다. 답을 가리고 먼저 떠올려 보는 퀴즈 모드와 주제별 필터가 있다. 플래시카드, 기출 문제집, 오답 노트와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -45,8 +45,8 @@ mark{background:#ffd3e3;color:#191a2e;border-radius:3px;padding:0 1px}
 <body>
 <header><div class="wrap">
 <h1>세포학 서술형 답안 찾기</h1>
-<p>문제에 나온 단어를 일부만 쳐도 돼요. 띄어쓰기는 무시하고, 여러 단어는 모두 들어간 문항만 보여줘요.</p>
-<input id="q" type="search" placeholder="예: 콜레라, 카탈레이스, 택솔, M6P, 이량체" autocomplete="off" aria-label="검색어">
+<p>문제에 나온 단어를 일부만, 또는 초성만 쳐도 돼요(콜레라 → ㅋㄹㄹ). 띄어쓰기는 무시하고, 여러 단어는 모두 들어간 문항만 보여줘요.</p>
+<input id="q" type="search" placeholder="예: 콜레라, ㅋㄹㄹ, ㅌㅅ, M6P, 이량체" autocomplete="off" aria-label="검색어">
 <div class="bar">
 <button id="quiz" aria-pressed="false">답 가리기 (퀴즈 모드)</button>
 <span id="topics"></span>
@@ -87,21 +87,34 @@ const D=[
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
-D.forEach(d=>d.n=norm([d.h,d.q,d.a,d.k,d.w,d.t].join(' ')));
+const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho1=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CH[Math.floor(n/588)]:c};
+const cho=s=>[...s].map(cho1).join('');
+const isJ=t=>/[ㄱ-ㅎ]/.test(t);
+D.forEach(d=>{d.n=norm([d.h,d.q,d.a,d.k,d.w,d.t].join(' '));d.c=cho(d.n)});
 const topics=['전체',...new Set(D.map(d=>d.t))];
 let topic='전체',quiz=false;
 try{quiz=localStorage.getItem('cb-quiz')==='1'}catch(e){}
 $('#topics').innerHTML=topics.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===topic}">${esc(t)}</button>`).join(' ');
 function hi(text,terms){
-  let h=esc(text);
-  if(!terms.length)return h;
-  const pat=terms.map(t=>[...t].map(c=>esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).join('|');
-  try{return h.replace(new RegExp('('+pat+')','gi'),'<mark>$1</mark>')}catch(e){return h}
+  const ch=[...text];
+  if(!terms.length)return esc(text);
+  const idx=[],low=[],ini=[];
+  ch.forEach((c,i)=>{if(!/\s/.test(c)){idx.push(i);const l=c.toLowerCase();low.push(l);ini.push(cho1(l))}});
+  const on=new Array(ch.length).fill(false);
+  for(const t of terms){
+    const j=isJ(t),key=(j?ini:low).join(''),tt=j?cho(t):t,L=[...tt].length;
+    let p=key.indexOf(tt);
+    while(p>-1&&tt){const s=[...key.slice(0,p)].length;for(let k=idx[s];k<=idx[s+L-1];k++)on[k]=true;p=key.indexOf(tt,p+tt.length)}
+  }
+  let h='',open=false;
+  ch.forEach((c,i)=>{if(on[i]&&!open){h+='<mark>';open=true}if(!on[i]&&open){h+='</mark>';open=false}h+=esc(c)});
+  return open?h+'</mark>':h;
 }
 function draw(){
   const raw=$('#q').value.trim();
   const terms=raw.split(/\s+/).filter(Boolean).map(norm);
-  const res=D.filter(d=>(topic==='전체'||d.t===topic)&&terms.every(t=>d.n.includes(t)));
+  const res=D.filter(d=>(topic==='전체'||d.t===topic)&&terms.every(t=>isJ(t)?d.c.includes(cho(t)):d.n.includes(t)));
   $('#count').textContent=`${res.length}개 문항`;
   document.body.classList.toggle('quiz',quiz);
   $('#quiz').setAttribute('aria-pressed',quiz);
